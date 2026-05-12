@@ -18,10 +18,16 @@ public class EcoProtocol : ModuleRules
 			"StateTreeModule",
 			"GameplayStateTreeModule",
 			"UMG",
-			"Slate"
+			"Slate",
+			"AudioCaptureCore"
 		});
 
 		PrivateDependencyModuleNames.AddRange(new string[] { });
+
+		if (Target.Platform.IsInGroup(UnrealPlatformGroup.Windows))
+		{
+			DynamicallyLoadedModuleNames.Add("AudioCaptureWasapi");
+		}
 
 		PublicIncludePaths.AddRange(new string[] {
 			"EcoProtocol",
